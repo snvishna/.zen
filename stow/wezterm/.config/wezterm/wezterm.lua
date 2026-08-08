@@ -42,22 +42,31 @@ config.background = {
     height = '100%',
     opacity = 0.75,
   },
-  -- Layer 2: The Image (Watermark)
+  -- Layer 2: The Image (Corner Watermark)
   {
     source = { File = get_background_image() },
     vertical_align = 'Bottom',
     horizontal_align = 'Right',
+
+    -- Fixed square, NOT percentages. Percentage width/height are sized off
+    -- independent window axes, so '15%' x '20%' stretched the 1:1 asset by a
+    -- factor that changed every time the window was resized.
+    width = 200,
+    height = 200,
+
+    -- Inset from the corner; negative pulls away from the aligned edge.
+    -- Vertical clears the bottom tab bar.
+    horizontal_offset = -28,
     vertical_offset = -50,
-    width = '15%',
-    height = '20%',
+
     repeat_x = 'NoRepeat',
     repeat_y = 'NoRepeat',
     hsb = {
-      brightness = 0.9,
+      brightness = 1.0,
       hue = 1.0,
-      saturation = 0.5,
+      saturation = 0.6,
     },
-    opacity = 0.25
+    opacity = 0.40,
   },
 }
 
